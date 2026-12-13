@@ -514,7 +514,7 @@ function cardHTML(item, index) {
   const media = '<div class="card__media' + (item.image ? "" : " card__media--pending") + '">' + badge
     + (item.image
       ? '<img src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="' + (index < 4 ? "eager" : "lazy") + '" decoding="async" />'
-      : '<div class="pending-inner">' + icon + '<b>상품 사진 준비 중</b></div>')
+      : '<div class="pending-inner">' + icon + (live ? "" : "<b>상품 사진 준비 중</b>") + "</div>")
     + "</div>";
 
   // 가격
