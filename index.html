@@ -285,6 +285,9 @@
   .cta--pending{
     background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:700;
     cursor:default;
+    height:auto;min-height:40px;padding:8px 6px;
+    font-size:11.5px;line-height:1.35;letter-spacing:-0.01em;
+    text-align:center;word-break:keep-all;
   }
   .cta--pending:hover{background:#fff}
 
@@ -444,10 +447,10 @@ const FALLBACK = {
     { id: "digital", label: "디지털" }
   ],
   items: [
-    { id: "slot-living", status: "pending", category: "living", title: "생활·주방 꿀템 자리", image: "", price: null, originalPrice: null, discount: null, note: "", link: "" },
-    { id: "slot-beauty", status: "pending", category: "beauty", title: "뷰티 아이템 자리", image: "", price: null, originalPrice: null, discount: null, note: "", link: "" },
-    { id: "slot-pet", status: "pending", category: "pet", title: "고양이 간식·용품 자리", image: "", price: null, originalPrice: null, discount: null, note: "", link: "" },
-    { id: "slot-digital", status: "pending", category: "digital", title: "디지털 아이템 자리", image: "", price: null, originalPrice: null, discount: null, note: "", link: "" }
+    { id: "slot-living", status: "pending", category: "living", title: "주방·청소 꿀템 특가 자리", image: "", price: null, originalPrice: null, discount: null, note: "", link: "" },
+    { id: "slot-beauty", status: "pending", category: "beauty", title: "데일리 뷰티 특가 자리", image: "", price: null, originalPrice: null, discount: null, note: "", link: "" },
+    { id: "slot-pet", status: "pending", category: "pet", title: "고양이 간식·용품 특가 자리", image: "", price: null, originalPrice: null, discount: null, note: "", link: "" },
+    { id: "slot-digital", status: "pending", category: "digital", title: "디지털·가젯 특가 자리", image: "", price: null, originalPrice: null, discount: null, note: "", link: "" }
   ]
 };
 
@@ -491,19 +494,22 @@ function renderTabs() {
 }
 
 function cardHTML(item, index) {
-  const live = item.status === "live" && item.link;
+  const live = item.status === "live" && !!item.link;
   const cat = LABELS[item.category] || item.category || "";
+  const icon = ICONS[item.category] || ICONS.living;
+
+  // 썸네일: 이미지가 있으면 상품 사진, 없으면 카테고리 라인 아이콘
   const badge = live
     ? '<span class="card__badge">' + esc(cat) + "</span>"
-    : '<span class="card__badge card__badge--soon">곧 오픈</span>';
+    : '<span class="card__badge card__badge--soon">Coming soon</span>';
+  const media = '<div class="card__media' + (item.image ? "" : " card__media--pending") + '">' + badge
+    + (item.image
+      ? '<img src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="' + (index < 4 ? "eager" : "lazy") + '" decoding="async" />'
+      : '<div class="pending-inner">' + icon + '<b>' + (live ? "HITBOX" : "Image soon") + "</b></div>")
+    + "</div>";
 
-  const media = (item.image && live)
-    ? '<div class="card__media"><img src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="' + (index < 4 ? "eager" : "lazy") + '" decoding="async" /></div>'
-    : '<div class="card__media card__media--pending">' + badge
-      + '<div class="pending-inner">' + (ICONS[item.category] || ICONS.living)
-      + '<b>Image soon</b></div></div>';
-
-  let priceBlock;
+  // 가격
+  let priceBlock = "";
   if (live && item.price) {
     const off = item.discount
       || (item.originalPrice && item.originalPrice > item.price
@@ -513,33 +519,23 @@ function cardHTML(item, index) {
       + '<span class="prices__sale">' + won.format(item.price) + "원</span>"
       + (item.originalPrice ? '<span class="prices__was">' + won.format(item.originalPrice) + "원</span>" : "")
       + "</div>";
-  } else {
-    priceBlock = '<div class="prices prices--pending">링크 연결 대기 중 (곧 오픈)</div>';
   }
 
   const note = item.note ? '<p class="card__note">' + esc(item.note) + "</p>" : "";
-  const kicker = live ? "" : '<span class="kicker">' + esc(cat) + "</span>";
 
+  // 버튼: 연결됨 = 특가 보러 가기 / 준비 중 = 링크 연결 대기 중 (곧 오픈)
   const cta = live
     ? '<a class="cta" href="' + esc(item.link) + '" target="_blank" rel="noopener noreferrer sponsored"'
       + ' aria-label="' + esc(item.title) + ' 특가 보러 가기 (새 창)">특가 보러 가기'
       + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a>'
-    : '<span class="cta cta--pending" aria-disabled="true">링크 연결 대기 중</span>';
+    : '<span class="cta cta--pending" aria-disabled="true">링크 연결 대기 중 (곧 오픈)</span>';
 
-  const tag = live ? "a" : "article";
-  const hrefAttr = live ? ' href="' + esc(item.link) + '" target="_blank" rel="noopener noreferrer sponsored"' : "";
-  const cardCls = live ? "card card--live" : "card card--pending";
-
-  if (live) {
-    return '<article class="' + cardCls + '">' + media
-      + '<div class="card__body">' + kicker
-      + '<h3 class="card__title">' + esc(item.title) + "</h3>"
-      + priceBlock + note + cta + "</div></article>";
-  }
-  return '<article class="' + cardCls + '">' + media
-    + '<div class="card__body">' + kicker
+  return '<article class="card ' + (live ? "card--live" : "card--pending") + '">' + media
+    + '<div class="card__body">'
+    + '<span class="kicker">' + esc(cat) + "</span>"
     + '<h3 class="card__title">' + esc(item.title) + "</h3>"
-    + priceBlock + note + cta + "</div></article>";
+    + priceBlock + note + cta
+    + "</div></article>";
 }
 
 function render() {
