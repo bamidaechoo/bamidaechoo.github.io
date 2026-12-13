@@ -210,13 +210,18 @@
   .card__media--pending{background:
       radial-gradient(120% 120% at 30% 20%, #FFFFFF 0%, var(--bg-sink) 100%);
   }
-  .pending-inner{
-    display:flex;flex-direction:column;align-items:center;gap:8px;
-    color:#B3ADA4;
-    text-align:center;padding:0 8px;
+  .card__media--pending::after{
+    content:"";position:absolute;inset:11px;
+    border:1px dashed #E2DCD4;border-radius:12px;pointer-events:none;
   }
-  .pending-inner svg{width:30px;height:30px;opacity:.85}
-  .pending-inner b{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B3ADA4}
+  .pending-inner{
+    position:relative;z-index:1;
+    display:flex;flex-direction:column;align-items:center;gap:9px;
+    color:#A9A29A;
+    text-align:center;padding:0 16px;
+  }
+  .pending-inner svg{width:28px;height:28px;opacity:.9}
+  .pending-inner b{font-size:10.5px;font-weight:700;letter-spacing:-0.01em;color:#A9A29A}
   .card__badge{
     position:absolute;left:10px;top:10px;
     display:inline-flex;align-items:center;gap:5px;
@@ -228,7 +233,7 @@
     color:var(--ink-2);
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   }
-  .card__badge--soon{background:var(--accent-soft);border-color:#FFDDD8;color:var(--accent-press)}
+  .card__badge--soon{background:var(--accent-soft);border-color:#FFDDD8;color:var(--accent-press);text-transform:uppercase;letter-spacing:.08em}
   .card__body{
     display:flex;flex-direction:column;flex:1 1 auto;
     gap:8px;
@@ -505,7 +510,7 @@ function cardHTML(item, index) {
   const media = '<div class="card__media' + (item.image ? "" : " card__media--pending") + '">' + badge
     + (item.image
       ? '<img src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="' + (index < 4 ? "eager" : "lazy") + '" decoding="async" />'
-      : '<div class="pending-inner">' + icon + '<b>' + (live ? "HITBOX" : "Image soon") + "</b></div>")
+      : '<div class="pending-inner">' + icon + '<b>상품 사진 준비 중</b></div>')
     + "</div>";
 
   // 가격
