@@ -3,36 +3,42 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>HITBOX · 오늘의 마감임박 특가</title>
-<meta name="description" content="직접 써보고 고른 생활·뷰티·집사 꿀템 특가 모음. 오늘 마감되는 특가만 골라 담았습니다." />
-<meta name="theme-color" content="#FF3B30" />
+<title>꿀픽 · 오늘의 마감임박 특가</title>
+<meta name="description" content="꿀픽이 직접 써보고 고른 생활·뷰티·집사 꿀템 특가 모음. 지금 특가로 올라온 상품만 골라 담았습니다." />
+<meta name="theme-color" content="#FFD24C" />
 <meta name="robots" content="all" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="HITBOX · 오늘의 마감임박 특가" />
-<meta property="og:description" content="직접 써보고 고른 생활·뷰티·집사 꿀템 특가 모음" />
+<meta property="og:site_name" content="꿀픽" />
+<meta property="og:title" content="꿀픽 · 오늘의 마감임박 특가" />
+<meta property="og:description" content="꿀픽이 직접 써보고 고른 생활·뷰티·집사 꿀템 특가 모음" />
 <meta property="og:locale" content="ko_KR" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF3B30'/%3E%3Cpath d='M35 13 22 36h9l-2 15 13-23h-9z' fill='%23fff'/%3E%3C/svg%3E" />
+<meta property="og:url" content="https://bamidaechoo.github.io/" />
+<meta property="og:image" content="https://bamidaechoo.github.io/assets/og_kkulpick.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23FFD24C'/%3E%3Cpath d='M32 13c7.2 8.2 12.6 14.2 12.6 21.1A12.6 12.6 0 1 1 19.4 34C19.4 27.1 24.8 21.1 32 13Z' fill='%232E162B'/%3E%3C/svg%3E" />
 <!--
-  HITBOX · 오늘의 마감임박 특가
+  꿀픽 · 오늘의 마감임박 특가
   - 상품 데이터: items.json (이 파일만 고치면 페이지에 바로 반영됩니다)
   - 링크는 반드시 link.coupang.com 파트너스 링크만 넣습니다. (임의/테스트 링크 금지)
 -->
 <style>
   :root{
     --bg:#ffffff;
-    --bg-soft:#FAF9F7;
-    --bg-sink:#EFEBE5;
-    --ink:#111214;
-    --ink-2:#3A3A3C;
-    --muted:#8A8681;
-    --line:#EBE8E3;
-    --line-strong:#DED9D2;
-    --accent:#FF3B30;
-    --accent-press:#E8322A;
-    --accent-soft:#FFF1EF;
+    --bg-soft:#FFFBF3;
+    --bg-sink:#F6EEE1;
+    --ink:#2E162B;
+    --ink-2:#4A2C45;
+    --muted:#8C7C88;
+    --line:#EFE6DC;
+    --line-strong:#E1D4C6;
+    --honey:#FFD24C;
+    --honey-deep:#F2B705;
+    --accent:#2E162B;
+    --accent-press:#1D0D1C;
+    --accent-soft:#FFF3CC;
     --radius:18px;
     --maxw:1040px;
-    --shadow:0 14px 34px -22px rgba(17,18,20,.45);
+    --shadow:0 14px 34px -22px rgba(46,22,43,.45);
   }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -69,16 +75,9 @@
     height:56px;
   }
   .brand{display:flex;align-items:center;gap:9px;min-width:0}
-  .brand__mark{
-    width:26px;height:26px;flex:0 0 auto;border-radius:8px;
-    background:var(--accent);
-    display:grid;place-items:center;
-    box-shadow:0 4px 10px -4px rgba(255,59,48,.6);
-  }
-  .brand__mark svg{width:15px;height:15px;display:block}
+  .brand__logo{height:25px;width:auto;flex:0 0 auto;display:block}
   .brand__word{
-    font-size:16px;font-weight:800;letter-spacing:0.06em;
-    text-transform:uppercase;
+    font-size:16px;font-weight:800;letter-spacing:-0.02em;
   }
   .brand__rule{width:1px;height:14px;background:var(--line-strong);flex:0 0 auto}
   .brand__tag{
@@ -90,7 +89,7 @@
   }
   .header-meta .dot{
     display:inline-block;width:6px;height:6px;border-radius:50%;
-    background:var(--accent);margin-right:6px;vertical-align:1px;
+    background:var(--honey-deep);margin-right:6px;vertical-align:1px;
   }
   @media (min-width:640px){ .header-meta{display:block} }
 
@@ -99,9 +98,9 @@
   .hero__eyebrow{
     display:inline-flex;align-items:center;gap:7px;
     font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;
-    color:var(--accent-press);
-    background:var(--accent-soft);
-    border:1px solid #FFE0DC;
+    color:var(--ink);
+    background:var(--honey);
+    border:1px solid var(--honey-deep);
     padding:5px 10px 4px;border-radius:999px;
     margin:0 0 14px;
   }
@@ -114,7 +113,11 @@
     letter-spacing:-0.035em;
     word-break:keep-all;
   }
-  .hero__title em{font-style:normal;color:var(--accent)}
+  .hero__title em{
+    font-style:normal;
+    background:linear-gradient(transparent 62%, rgba(255,210,76,.9) 62%, rgba(255,210,76,.9) 96%, transparent 96%);
+    padding:0 2px;
+  }
   .hero__lead{
     margin:12px 0 0;
     font-size:14px;line-height:1.6;color:var(--ink-2);
@@ -234,7 +237,7 @@
     color:var(--ink-2);
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   }
-  .card__badge--soon{background:var(--accent-soft);border-color:#FFDDD8;color:var(--accent-press);text-transform:uppercase;letter-spacing:.08em}
+  .card__badge--soon{background:var(--accent-soft);border-color:#FFE08A;color:var(--ink-2);text-transform:uppercase;letter-spacing:.08em}
   .card__body{
     display:flex;flex-direction:column;flex:1 1 auto;
     gap:8px;
@@ -267,6 +270,11 @@
   }
   .prices--pending{
     font-size:12px;color:var(--muted);font-weight:600;
+  }
+  .prices__deal{
+    font-size:14.5px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);
+    background:linear-gradient(transparent 58%, rgba(255,210,76,.85) 58%);
+    padding:0 2px;
   }
 
   .card__note{
@@ -315,9 +323,8 @@
     padding:26px 0 34px;
   }
   .footer__brand{display:flex;align-items:center;gap:9px;margin-bottom:14px}
-  .footer__brand .brand__word{font-size:14px}
-  .footer__brand .brand__mark{width:22px;height:22px;border-radius:7px;box-shadow:none}
-  .footer__brand .brand__mark svg{width:13px;height:13px}
+  .footer__brand .brand__logo{height:20px}
+  .footer__brand .brand__tag{font-size:11px}
   .disclosure{
     margin:0 0 16px;
     padding:12px 13px;
@@ -340,7 +347,7 @@
     font-variant-numeric:tabular-nums;
   }
   .partner-chip i{
-    width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block;
+    width:5px;height:5px;border-radius:50%;background:var(--honey-deep);display:inline-block;
   }
   .footer__links{display:flex;gap:12px;flex-wrap:wrap}
   .footer__links a{border-bottom:1px solid var(--line-strong);padding-bottom:1px}
@@ -360,11 +367,8 @@
 
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="./" aria-label="HITBOX 홈">
-      <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M13.6 3.2 6.9 13.1h3.9l-1.2 7.7 7.5-10.6h-4z" fill="#fff"/></svg>
-      </span>
-      <span class="brand__word">HITBOX</span>
+    <a class="brand" href="./" aria-label="꿀픽 홈">
+      <img class="brand__logo" src="assets/logo_kkulpick.png" alt="꿀픽" width="104" height="50" />
       <span class="brand__rule" aria-hidden="true"></span>
       <span class="brand__tag">오늘의 마감임박 특가</span>
     </a>
@@ -375,11 +379,11 @@
 <main>
   <section class="wrap hero" aria-labelledby="hero-title">
     <p class="hero__eyebrow">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.6 3.2 6.9 13.1h3.9l-1.2 7.7 7.5-10.6h-4z" fill="currentColor"/></svg>
-      Deadline Deal
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 2.6c3.9 4.4 6.8 7.7 6.8 11.4a6.8 6.8 0 1 1-13.6 0c0-3.7 2.9-7 6.8-11.4Z" fill="currentColor"/></svg>
+      꿀픽 추천템
     </p>
     <h1 class="hero__title" id="hero-title">오늘 안에 끝나는<br /><em>마감임박 특가</em>만 골랐어요</h1>
-    <p class="hero__lead">직접 써보고 고른 생활·뷰티·집사 꿀템 특가 모음</p>
+    <p class="hero__lead">꿀픽이 직접 써보고 고른 생활·뷰티·집사 꿀템 특가 모음</p>
     <p class="hero__meta">
       <span id="updated-at">업데이트 확인 중…</span>
       <span class="sep" aria-hidden="true">·</span>
@@ -405,10 +409,8 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer__brand">
-      <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M13.6 3.2 6.9 13.1h3.9l-1.2 7.7 7.5-10.6h-4z" fill="#fff"/></svg>
-      </span>
-      <span class="brand__word">HITBOX</span>
+      <img class="brand__logo" src="assets/logo_kkulpick.png" alt="꿀픽" width="104" height="50" />
+      <span class="brand__tag">@kkulpick</span>
     </div>
     <p class="disclosure">
       <strong>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong><br />
@@ -416,7 +418,7 @@
     </p>
     <div class="footer__row">
       <span class="partner-chip"><i aria-hidden="true"></i>운영 AF1680101</span>
-      <span>© 2026 HITBOX · NMCO</span>
+      <span>© 2026 꿀픽 · NMCO</span>
     </div>
   </div>
 </footer>
@@ -427,7 +429,7 @@
 
 <script>
 /* ─────────────────────────────────────────────────────────────
-   HITBOX · 오늘의 마감임박 특가
+   꿀픽 · 오늘의 마감임박 특가
    상품은 items.json 하나만 수정하면 됩니다. (이 파일은 손대지 않아도 됨)
 
    items.json 안의 상품 한 칸 형식:
@@ -528,6 +530,9 @@ function cardHTML(item, index) {
       + '<span class="prices__sale">' + won.format(item.price) + "원</span>"
       + (item.originalPrice ? '<span class="prices__was">' + won.format(item.originalPrice) + "원</span>" : "")
       + "</div>";
+  } else if (live && item.priceText) {
+    // 가격이 수시로 바뀌는 상품: 금액을 박지 않고 문구로 대신한다
+    priceBlock = '<div class="prices"><span class="prices__deal">' + esc(item.priceText) + "</span></div>";
   }
 
   const note = item.note ? '<p class="card__note">' + esc(item.note) + "</p>" : "";

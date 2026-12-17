@@ -1,6 +1,6 @@
-# HITBOX · 오늘의 마감임박 특가
+# 꿀픽 · 오늘의 마감임박 특가
 
-생활·뷰티·반려동물·디지털 꿀템 특가를 모아 두는 페이지입니다.
+꿀픽(YouTube @kkulpick)의 추천템 특가를 모아 두는 페이지입니다. 생활·뷰티·반려동물·디지털 꿀템을 직접 써보고 올립니다.
 GitHub Pages로 `https://bamidaechoo.github.io/` 에서 열립니다.
 
 - `index.html` — 화면 (디자인·스크립트). 수정할 일 거의 없음
@@ -34,8 +34,9 @@ GitHub Pages로 `https://bamidaechoo.github.io/` 에서 열립니다.
 | `status` | `live` = 링크 연결됨 / `pending` = 준비 중 |
 | `category` | `living` · `beauty` · `pet` · `digital` 중 하나 |
 | `title` | 상품 이름 (판매처 표기 그대로) |
-| `image` | 상품 이미지 URL. 비우면 준비 중 아이콘 표시 |
-| `price` | 판매가. 숫자만 |
+| `image` | 상품 이미지 경로(`assets/…`) 또는 URL. 비우면 준비 중 아이콘 표시 |
+| `price` | 판매가. 숫자만. 특가가 수시로 바뀌면 `null` |
+| `priceText` | `price`가 `null`일 때 대신 보여줄 문구 (예: `지금 특가 확인`) |
 | `originalPrice` | 정가. 숫자만. 없으면 `null` |
 | `discount` | 할인율(%). `null`이면 정가·판매가로 자동 계산 |
 | `note` | 한 줄 설명 (배송·리뷰 등) |
@@ -52,6 +53,7 @@ GitHub Pages로 `https://bamidaechoo.github.io/` 에서 열립니다.
   `이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`
 - 임의의 테스트 링크, 타사 제휴 링크, 단축 URL은 넣지 않습니다.
 - 주소와 제목에는 `coupang` 영문 표기를 쓰지 않습니다. (상표 사용 이슈 방지)
+- 수시로 바뀌는 가격은 카드에 숫자로 박지 않고 `priceText`(예: `지금 특가 확인`)로 표기합니다.
 - 가격·재고는 판매처 기준이므로 시간이 지나면 실제와 다를 수 있습니다.
 
 ## 배포
